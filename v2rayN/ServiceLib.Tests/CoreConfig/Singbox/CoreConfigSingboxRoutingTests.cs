@@ -100,4 +100,20 @@ public class CoreConfigSingboxRoutingTests : CoreConfigSingboxServiceTestsBase
             && (r.outbound ?? string.Empty).StartsWith(expectedPrefix, StringComparison.Ordinal));
         await hasRouteRule.Should().BeTrue();
     }
+
+    [Test]
+    public async Task GenerateClientConfigContent_ShouldEnableFindProcessForAppTrafficMonitoring()
+    {
+        var config = CoreConfigTestFactory.CreateConfig(ECoreType.sing_box);
+        CoreConfigTestFactory.BindAppManagerConfig(config);
+
+        var node = CoreConfigTestFactory.CreateSocksNode(ECoreType.sing_box, "n-main", "main");
+        var context = CoreConfigTestFactory.CreateContext(config, node, ECoreType.sing_box);
+
+        var result = new CoreConfigSingboxService(context).GenerateClientConfigContent();
+
+        await result.Success.Should().BeTrue().Because($"ret msg: {result.Msg}");
+        var cfg = JsonUtils.Deserialize<SingboxConfig>(result.Data!.ToString())!;
+        await cfg.route.find_process.Should().BeTrue();
+    }
 }

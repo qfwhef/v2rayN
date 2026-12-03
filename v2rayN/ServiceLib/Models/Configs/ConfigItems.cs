@@ -208,6 +208,10 @@ public class ClashUIItem
     public bool ConnectionsAutoRefresh { get; set; }
     public int ConnectionsRefreshInterval { get; set; } = 2;
     public List<ColumnItem> ConnectionsColumnItem { get; set; }
+    public bool AppTrafficAutoRefresh { get; set; } = true;
+    public int AppTrafficFilter { get; set; }
+    public int AppTrafficSorting { get; set; }
+    public List<ColumnItem> AppTrafficColumnItem { get; set; }
 }
 
 public class SystemProxyItem

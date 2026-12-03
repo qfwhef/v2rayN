@@ -1981,4 +1981,49 @@
   <data name="MsgCheckUpdateViaGitRefsFailed" xml:space="preserve">
     <value>{0} 的 git 引用不可用</value>
   </data>
+  <data name="TbAppTraffic" xml:space="preserve">
+    <value>应用流量</value>
+  </data>
+  <data name="AppTrafficFilterPlaceholder" xml:space="preserve">
+    <value>按应用名或路径筛选</value>
+  </data>
+  <data name="AppTrafficFilterAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="AppTrafficFilterProxy" xml:space="preserve">
+    <value>仅代理</value>
+  </data>
+  <data name="AppTrafficFilterDirect" xml:space="preserve">
+    <value>仅直连</value>
+  </data>
+  <data name="TbAppTrafficProcessName" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="TbAppTrafficProcessPath" xml:space="preserve">
+    <value>进程路径</value>
+  </data>
+  <data name="TbAppTrafficConnections" xml:space="preserve">
+    <value>连接数</value>
+  </data>
+  <data name="TbAppTrafficTotalTraffic" xml:space="preserve">
+    <value>总流量</value>
+  </data>
+  <data name="TbAppTrafficLastActive" xml:space="preserve">
+    <value>最近活跃</value>
+  </data>
+  <data name="TbAppTrafficUnknown" xml:space="preserve">
+    <value>未知应用</value>
+  </data>
+  <data name="menuAppTrafficReset" xml:space="preserve">
+    <value>清空统计</value>
+  </data>
+  <data name="menuAppTrafficViewConnections" xml:space="preserve">
+    <value>查看应用连接</value>
+  </data>
+  <data name="menuAppTrafficCloseConnections" xml:space="preserve">
+    <value>关闭该应用连接</value>
+  </data>
+  <data name="AppTrafficSummaryFormat" xml:space="preserve">
+    <value>应用: {0} | 连接: {1} | ↑ {2} ({3}) | ↓ {4} ({5})</value>
+  </data>
 </root>

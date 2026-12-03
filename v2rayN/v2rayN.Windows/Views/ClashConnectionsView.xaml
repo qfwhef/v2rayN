@@ -80,12 +80,65 @@
             </DataGrid.ContextMenu>
             <DataGrid.Columns>
                 <base:MyDGTextColumn
-                    Width="300"
+                    Width="130"
+                    Binding="{Binding ProcessName}"
+                    ExName="ProcessName"
+                    Header="{x:Static resx:ResUI.TbAppTrafficProcessName}" />
+                <base:MyDGTextColumn
+                    Width="280"
                     Binding="{Binding Host}"
                     ExName="Host"
                     Header="{x:Static resx:ResUI.TbSortingHost}" />
                 <base:MyDGTextColumn
-                    Width="500"
+                    Width="100"
+                    Binding="{Binding UploadSpeedDisplay}"
+                    ExName="UploadSpeed"
+                    Header="{x:Static resx:ResUI.TbSortingUpSpeed}"
+                    SortMemberPath="UploadSpeed">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="HorizontalAlignment" Value="Right" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </base:MyDGTextColumn>
+                <base:MyDGTextColumn
+                    Width="100"
+                    Binding="{Binding DownloadSpeedDisplay}"
+                    ExName="DownloadSpeed"
+                    Header="{x:Static resx:ResUI.TbSortingDownSpeed}"
+                    SortMemberPath="DownloadSpeed">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="HorizontalAlignment" Value="Right" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </base:MyDGTextColumn>
+                <base:MyDGTextColumn
+                    Width="100"
+                    Binding="{Binding UploadTraffic}"
+                    ExName="UploadTraffic"
+                    Header="{x:Static resx:ResUI.TbSortingUpTraffic}"
+                    SortMemberPath="Upload">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="HorizontalAlignment" Value="Right" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </base:MyDGTextColumn>
+                <base:MyDGTextColumn
+                    Width="100"
+                    Binding="{Binding DownloadTraffic}"
+                    ExName="DownloadTraffic"
+                    Header="{x:Static resx:ResUI.TbSortingDownTraffic}"
+                    SortMemberPath="Download">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="HorizontalAlignment" Value="Right" />
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </base:MyDGTextColumn>
+                <base:MyDGTextColumn
+                    Width="320"
                     Binding="{Binding Chain}"
                     ExName="Chain"
                     Header="{x:Static resx:ResUI.TbSortingChain}" />
@@ -95,20 +148,21 @@
                     ExName="Network"
                     Header="{x:Static resx:ResUI.TbSortingNetwork}" />
                 <base:MyDGTextColumn
-                    Width="160"
+                    Width="140"
                     Binding="{Binding Type}"
                     ExName="Type"
                     Header="{x:Static resx:ResUI.TbSortingType}" />
                 <base:MyDGTextColumn
-                    Width="100"
+                    Width="220"
                     Binding="{Binding ProcessPath}"
                     ExName="ProcessPath"
                     Header="{x:Static resx:ResUI.TbSortingProcess}" />
                 <base:MyDGTextColumn
-                    Width="100"
+                    Width="90"
                     Binding="{Binding Elapsed}"
                     ExName="Elapsed"
-                    Header="{x:Static resx:ResUI.TbSortingTime}" />
+                    Header="{x:Static resx:ResUI.TbSortingTime}"
+                    SortMemberPath="Time" />
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>

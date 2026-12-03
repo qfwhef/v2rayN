@@ -1989,4 +1989,49 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="MsgCheckUpdateViaGitRefsFailed" xml:space="preserve">
     <value>Git references for {0} are unavailable</value>
   </data>
+  <data name="TbAppTraffic" xml:space="preserve">
+    <value>App Traffic</value>
+  </data>
+  <data name="AppTrafficFilterPlaceholder" xml:space="preserve">
+    <value>Filter by app name or path</value>
+  </data>
+  <data name="AppTrafficFilterAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="AppTrafficFilterProxy" xml:space="preserve">
+    <value>Proxy</value>
+  </data>
+  <data name="AppTrafficFilterDirect" xml:space="preserve">
+    <value>Direct</value>
+  </data>
+  <data name="TbAppTrafficProcessName" xml:space="preserve">
+    <value>Application</value>
+  </data>
+  <data name="TbAppTrafficProcessPath" xml:space="preserve">
+    <value>Process Path</value>
+  </data>
+  <data name="TbAppTrafficConnections" xml:space="preserve">
+    <value>Connections</value>
+  </data>
+  <data name="TbAppTrafficTotalTraffic" xml:space="preserve">
+    <value>Total Traffic</value>
+  </data>
+  <data name="TbAppTrafficLastActive" xml:space="preserve">
+    <value>Last Active</value>
+  </data>
+  <data name="TbAppTrafficUnknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="menuAppTrafficReset" xml:space="preserve">
+    <value>Reset Statistics</value>
+  </data>
+  <data name="menuAppTrafficViewConnections" xml:space="preserve">
+    <value>View App Connections</value>
+  </data>
+  <data name="menuAppTrafficCloseConnections" xml:space="preserve">
+    <value>Close App Connections</value>
+  </data>
+  <data name="AppTrafficSummaryFormat" xml:space="preserve">
+    <value>Apps: {0} | Connections: {1} | ↑ {2} ({3}) | ↓ {4} ({5})</value>
+  </data>
 </root>

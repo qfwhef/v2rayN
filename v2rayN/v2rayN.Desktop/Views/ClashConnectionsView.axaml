@@ -74,12 +74,41 @@
             </DataGrid.ContextMenu>
             <DataGrid.Columns>
                 <DataGridTextColumn
-                    Width="300"
+                    Width="130"
+                    Binding="{Binding ProcessName}"
+                    Header="{x:Static resx:ResUI.TbAppTrafficProcessName}"
+                    Tag="ProcessName" />
+                <DataGridTextColumn
+                    Width="280"
                     Binding="{Binding Host}"
                     Header="{x:Static resx:ResUI.TbSortingHost}"
                     Tag="Host" />
                 <DataGridTextColumn
-                    Width="500"
+                    Width="100"
+                    Binding="{Binding UploadSpeedDisplay}"
+                    Header="{x:Static resx:ResUI.TbSortingUpSpeed}"
+                    SortMemberPath="UploadSpeed"
+                    Tag="UploadSpeed" />
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding DownloadSpeedDisplay}"
+                    Header="{x:Static resx:ResUI.TbSortingDownSpeed}"
+                    SortMemberPath="DownloadSpeed"
+                    Tag="DownloadSpeed" />
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding UploadTraffic}"
+                    Header="{x:Static resx:ResUI.TbSortingUpTraffic}"
+                    SortMemberPath="Upload"
+                    Tag="UploadTraffic" />
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding DownloadTraffic}"
+                    Header="{x:Static resx:ResUI.TbSortingDownTraffic}"
+                    SortMemberPath="Download"
+                    Tag="DownloadTraffic" />
+                <DataGridTextColumn
+                    Width="320"
                     Binding="{Binding Chain}"
                     Header="{x:Static resx:ResUI.TbSortingChain}"
                     Tag="Chain" />
@@ -89,19 +118,20 @@
                     Header="{x:Static resx:ResUI.TbSortingNetwork}"
                     Tag="Network" />
                 <DataGridTextColumn
-                    Width="160"
+                    Width="140"
                     Binding="{Binding Type}"
                     Header="{x:Static resx:ResUI.TbSortingType}"
                     Tag="Type" />
                 <DataGridTextColumn
-                    Width="100"
+                    Width="220"
                     Binding="{Binding ProcessPath}"
                     Header="{x:Static resx:ResUI.TbSortingProcess}"
                     Tag="ProcessPath" />
                 <DataGridTextColumn
-                    Width="100"
+                    Width="90"
                     Binding="{Binding Elapsed}"
                     Header="{x:Static resx:ResUI.TbSortingTime}"
+                    SortMemberPath="Time"
                     Tag="Elapsed" />
             </DataGrid.Columns>
         </DataGrid>

@@ -29,6 +29,8 @@ public static class DesignData
 
     public static ClashConnectionsViewModel? ClashConnections { get; } = SafeCreate(() => new ClashConnectionsViewModel());
 
+    public static AppTrafficViewModel? AppTraffic { get; } = SafeCreate(() => new AppTrafficViewModel());
+
     public static CheckUpdateViewModel? CheckUpdate { get; } = SafeCreate(() => new CheckUpdateViewModel());
 
     public static DNSSettingViewModel? DNSSetting { get; } = SafeCreate(() => new DNSSettingViewModel());

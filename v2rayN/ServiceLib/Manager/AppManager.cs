@@ -130,6 +130,7 @@ public sealed class AppManager
             await StatisticsManager.Instance.SaveTo();
             await CoreManager.Instance.CoreStop();
             StatisticsManager.Instance.Close();
+            AppTrafficManager.Instance.Close();
 
             Logging.SaveLog("AppExitAsync End");
         }

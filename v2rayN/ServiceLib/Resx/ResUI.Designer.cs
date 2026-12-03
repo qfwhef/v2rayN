@@ -5669,5 +5669,140 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("XdriveService", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   查找类似 App Traffic 的本地化字符串。
+        /// </summary>
+        public static string TbAppTraffic {
+            get {
+                return ResourceManager.GetString("TbAppTraffic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Filter by app name or path 的本地化字符串。
+        /// </summary>
+        public static string AppTrafficFilterPlaceholder {
+            get {
+                return ResourceManager.GetString("AppTrafficFilterPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 All 的本地化字符串。
+        /// </summary>
+        public static string AppTrafficFilterAll {
+            get {
+                return ResourceManager.GetString("AppTrafficFilterAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Proxy 的本地化字符串。
+        /// </summary>
+        public static string AppTrafficFilterProxy {
+            get {
+                return ResourceManager.GetString("AppTrafficFilterProxy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Direct 的本地化字符串。
+        /// </summary>
+        public static string AppTrafficFilterDirect {
+            get {
+                return ResourceManager.GetString("AppTrafficFilterDirect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Application 的本地化字符串。
+        /// </summary>
+        public static string TbAppTrafficProcessName {
+            get {
+                return ResourceManager.GetString("TbAppTrafficProcessName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Process Path 的本地化字符串。
+        /// </summary>
+        public static string TbAppTrafficProcessPath {
+            get {
+                return ResourceManager.GetString("TbAppTrafficProcessPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Connections 的本地化字符串。
+        /// </summary>
+        public static string TbAppTrafficConnections {
+            get {
+                return ResourceManager.GetString("TbAppTrafficConnections", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Total Traffic 的本地化字符串。
+        /// </summary>
+        public static string TbAppTrafficTotalTraffic {
+            get {
+                return ResourceManager.GetString("TbAppTrafficTotalTraffic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Last Active 的本地化字符串。
+        /// </summary>
+        public static string TbAppTrafficLastActive {
+            get {
+                return ResourceManager.GetString("TbAppTrafficLastActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Unknown 的本地化字符串。
+        /// </summary>
+        public static string TbAppTrafficUnknown {
+            get {
+                return ResourceManager.GetString("TbAppTrafficUnknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Reset Statistics 的本地化字符串。
+        /// </summary>
+        public static string menuAppTrafficReset {
+            get {
+                return ResourceManager.GetString("menuAppTrafficReset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 View App Connections 的本地化字符串。
+        /// </summary>
+        public static string menuAppTrafficViewConnections {
+            get {
+                return ResourceManager.GetString("menuAppTrafficViewConnections", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Close App Connections 的本地化字符串。
+        /// </summary>
+        public static string menuAppTrafficCloseConnections {
+            get {
+                return ResourceManager.GetString("menuAppTrafficCloseConnections", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Apps: {0} | Connections: {1} | ↑ {2} ({3}) | ↓ {4} ({5}) 的本地化字符串。
+        /// </summary>
+        public static string AppTrafficSummaryFormat {
+            get {
+                return ResourceManager.GetString("AppTrafficSummaryFormat", resourceCulture);
+            }
+        }
     }
 }

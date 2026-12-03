@@ -20,6 +20,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
     private ProfilesView? _profilesView;
     private ClashConnectionsView? _clashConnectionsView;
     private ClashProxiesView? _clashProxiesView;
+    private AppTrafficView? _appTrafficView;
 
     public MainWindow()
     {
@@ -438,6 +439,10 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
         {
             DataContext = ViewModel?.ClashConnectionsViewModel,
         };
+        _appTrafficView ??= new AppTrafficView
+        {
+            DataContext = ViewModel?.AppTrafficViewModel,
+        };
 
         switch (orientation)
         {
@@ -468,6 +473,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                                 ResUI.MsgInformationTitle,
                                 ResUI.TbProxies,
                                 ResUI.TbConnections,
+                                ResUI.TbAppTraffic,
                             };
                             tabStripH.IsVisible = true;
                         }
@@ -477,13 +483,27 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                             tabStripH.ItemsSource = new List<string>();
                         }
                     }).DisposeWith(currentLayoutDisposables);
+                this.WhenAnyValue(x => x.ViewModel!.TabMainSelectedIndex)
+                    .ObserveOn(RxSchedulers.MainThreadScheduler)
+                    .Subscribe(index =>
+                    {
+                        if (tabStripH.IsVisible && index >= 0 && index < tabStripH.ItemCount && tabStripH.SelectedIndex != index)
+                        {
+                            tabStripH.SelectedIndex = index;
+                        }
+                    }).DisposeWith(currentLayoutDisposables);
                 tabStripH.GetObservable(SelectingItemsControl.SelectedIndexProperty)
                     .Subscribe(index =>
                     {
+                        if (ViewModel != null && index >= 0 && ViewModel.TabMainSelectedIndex != index)
+                        {
+                            ViewModel.TabMainSelectedIndex = index;
+                        }
                         tabContent.Content = index switch
                         {
                             1 => _clashProxiesView,
                             2 => _clashConnectionsView,
+                            3 => _appTrafficView,
                             _ => _msgView,
                         };
                     }).DisposeWith(currentLayoutDisposables);
@@ -515,6 +535,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                                 ResUI.MsgInformationTitle,
                                 ResUI.TbProxies,
                                 ResUI.TbConnections,
+                                ResUI.TbAppTraffic,
                             };
                             tabStripV.IsVisible = true;
                         }
@@ -524,13 +545,27 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                             tabStripV.ItemsSource = new List<string>();
                         }
                     }).DisposeWith(currentLayoutDisposables);
+                this.WhenAnyValue(x => x.ViewModel!.TabMainSelectedIndex)
+                    .ObserveOn(RxSchedulers.MainThreadScheduler)
+                    .Subscribe(index =>
+                    {
+                        if (tabStripV.IsVisible && index >= 0 && index < tabStripV.ItemCount && tabStripV.SelectedIndex != index)
+                        {
+                            tabStripV.SelectedIndex = index;
+                        }
+                    }).DisposeWith(currentLayoutDisposables);
                 tabStripV.GetObservable(SelectingItemsControl.SelectedIndexProperty)
                     .Subscribe(index =>
                     {
+                        if (ViewModel != null && index >= 0 && ViewModel.TabMainSelectedIndex != index)
+                        {
+                            ViewModel.TabMainSelectedIndex = index;
+                        }
                         tabContent.Content = index switch
                         {
                             1 => _clashProxiesView,
                             2 => _clashConnectionsView,
+                            3 => _appTrafficView,
                             _ => _msgView,
                         };
                     }).DisposeWith(currentLayoutDisposables);
@@ -562,6 +597,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                                 ResUI.MsgInformationTitle,
                                 ResUI.TbProxies,
                                 ResUI.TbConnections,
+                                ResUI.TbAppTraffic,
                             };
                             tabStripV.IsVisible = true;
                         }
@@ -575,14 +611,28 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                             tabStripV.IsVisible = true;
                         }
                     }).DisposeWith(currentLayoutDisposables);
+                this.WhenAnyValue(x => x.ViewModel!.TabMainSelectedIndex)
+                    .ObserveOn(RxSchedulers.MainThreadScheduler)
+                    .Subscribe(index =>
+                    {
+                        if (tabStripV.IsVisible && index >= 0 && index < tabStripV.ItemCount && tabStripV.SelectedIndex != index)
+                        {
+                            tabStripV.SelectedIndex = index;
+                        }
+                    }).DisposeWith(currentLayoutDisposables);
                 tabStripV.GetObservable(SelectingItemsControl.SelectedIndexProperty)
                     .Subscribe(index =>
                     {
+                        if (ViewModel != null && index >= 0 && ViewModel.TabMainSelectedIndex != index)
+                        {
+                            ViewModel.TabMainSelectedIndex = index;
+                        }
                         tabContent.Content = index switch
                         {
                             1 => _msgView,
                             2 => _clashProxiesView,
                             3 => _clashConnectionsView,
+                            4 => _appTrafficView,
                             _ => _profilesView,
                         };
                     }).DisposeWith(currentLayoutDisposables);

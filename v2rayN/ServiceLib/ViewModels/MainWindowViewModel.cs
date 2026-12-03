@@ -13,6 +13,7 @@ public partial class MainWindowViewModel : MyReactiveObject
     public MsgViewModel MsgViewModel { get; } = new();
     public ClashProxiesViewModel ClashProxiesViewModel { get; } = new();
     public ClashConnectionsViewModel ClashConnectionsViewModel { get; } = new();
+    public AppTrafficViewModel AppTrafficViewModel { get; } = new();
     public CheckUpdateViewModel CheckUpdateViewModel { get; } = new();
     public BackupAndRestoreViewModel BackupAndRestoreViewModel { get; } = new();
     public StatusBarViewModel StatusBarViewModel { get; } = StatusBarViewModel.Instance;
@@ -269,6 +270,17 @@ public partial class MainWindowViewModel : MyReactiveObject
             .ObserveOn(RxSchedulers.MainThreadScheduler)
             .Subscribe(bl => BlNewUpdate = bl);
 
+        AppEvents.ViewAppConnectionsRequested
+            .AsObservable()
+            .ObserveOn(RxSchedulers.MainThreadScheduler)
+            .Subscribe(_ =>
+            {
+                if (ShowClashUI)
+                {
+                    TabMainSelectedIndex = MainGirdOrientation == EGirdOrientation.Tab ? 3 : 2;
+                }
+            });
+
         #endregion AppEvents
 
         ProfilesViewModel.RefreshServersRequested
@@ -337,6 +349,7 @@ public partial class MainWindowViewModel : MyReactiveObject
         {
             await StatisticsManager.Instance.Init(_config, UpdateStatisticsHandler);
         }
+        AppTrafficManager.Instance.Init();
         await RefreshServersDispatcherAsync();
 
         await Reload();

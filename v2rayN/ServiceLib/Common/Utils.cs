@@ -179,6 +179,26 @@ public class Utils
         return $"{size:f1} {units[unitIndex]}";
     }
 
+    public static string HumanFyBytes(ulong amount)
+    {
+        string[] units = ["B", "KB", "MB", "GB", "TB", "PB"];
+        var unitIndex = 0;
+        double size = amount;
+
+        while (size >= 1024 && unitIndex < units.Length - 1)
+        {
+            size /= 1024;
+            unitIndex++;
+        }
+
+        return unitIndex == 0 ? $"{amount} {units[0]}" : $"{size:f1} {units[unitIndex]}";
+    }
+
+    public static string HumanFySpeed(ulong bytesPerSecond)
+    {
+        return $"{HumanFyBytes(bytesPerSecond)}/s";
+    }
+
     public static string UrlEncode(string url)
     {
         return Uri.EscapeDataString(url);

@@ -1,0 +1,163 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.AppTrafficView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    x:DataType="vms:AppTrafficViewModel"
+    Design.DataContext="{x:Static dd:DesignData.AppTraffic}"
+    mc:Ignorable="d">
+
+    <DockPanel Margin="2">
+        <WrapPanel
+            Margin="{StaticResource Margin4}"
+            VerticalAlignment="Center"
+            DockPanel.Dock="Top"
+            Orientation="Horizontal">
+
+            <TextBox
+                x:Name="txtProcessFilter"
+                Width="200"
+                Margin="{StaticResource MarginLr8}"
+                VerticalContentAlignment="Center"
+                PlaceholderText="{x:Static resx:ResUI.AppTrafficFilterPlaceholder}" />
+
+            <ComboBox
+                x:Name="cmbTrafficFilter"
+                Width="100"
+                Margin="{StaticResource MarginLr8}">
+                <ComboBoxItem Content="{x:Static resx:ResUI.AppTrafficFilterAll}" />
+                <ComboBoxItem Content="{x:Static resx:ResUI.AppTrafficFilterProxy}" />
+                <ComboBoxItem Content="{x:Static resx:ResUI.AppTrafficFilterDirect}" />
+            </ComboBox>
+
+            <TextBlock
+                Margin="{StaticResource MarginLr8}"
+                VerticalAlignment="Center"
+                Text="{x:Static resx:ResUI.TbSorting}" />
+            <ComboBox
+                x:Name="cmbSorting"
+                Width="120"
+                Margin="{StaticResource MarginLr8}">
+                <ComboBoxItem Content="{x:Static resx:ResUI.TbSortingDownSpeed}" />
+                <ComboBoxItem Content="{x:Static resx:ResUI.TbSortingUpSpeed}" />
+                <ComboBoxItem Content="{x:Static resx:ResUI.TbSortingDownTraffic}" />
+                <ComboBoxItem Content="{x:Static resx:ResUI.TbSortingUpTraffic}" />
+                <ComboBoxItem Content="{x:Static resx:ResUI.TbAppTrafficTotalTraffic}" />
+                <ComboBoxItem Content="{x:Static resx:ResUI.TbAppTrafficConnections}" />
+                <ComboBoxItem Content="{x:Static resx:ResUI.TbAppTrafficProcessName}" />
+            </ComboBox>
+
+            <Button
+                x:Name="btnResetTraffic"
+                Margin="{StaticResource MarginLr8}"
+                Classes="IconButton Success"
+                ToolTip.Tip="{x:Static resx:ResUI.menuAppTrafficReset}">
+                <Button.Content>
+                    <PathIcon Data="{StaticResource SemiIconDelete}" />
+                </Button.Content>
+            </Button>
+
+            <Button
+                x:Name="btnAutofitColumnWidth"
+                Margin="{StaticResource MarginLr8}"
+                Classes="IconButton Success"
+                ToolTip.Tip="{x:Static resx:ResUI.menuProfileAutofitColumnWidth}">
+                <Button.Content>
+                    <PathIcon Data="{StaticResource SemiIconExpand}" />
+                </Button.Content>
+            </Button>
+
+            <TextBlock
+                Margin="{StaticResource MarginLr8}"
+                VerticalAlignment="Center"
+                Text="{x:Static resx:ResUI.TbAutoRefresh}" />
+            <ToggleSwitch
+                x:Name="togAutoRefresh"
+                Margin="{StaticResource MarginLr8}"
+                HorizontalAlignment="Left" />
+        </WrapPanel>
+
+        <TextBlock
+            x:Name="txtSummary"
+            Margin="{StaticResource Margin4}"
+            DockPanel.Dock="Bottom" />
+
+        <DataGrid
+            x:Name="lstAppTraffic"
+            AutoGenerateColumns="False"
+            BorderThickness="1"
+            CanUserResizeColumns="True"
+            GridLinesVisibility="All"
+            HeadersVisibility="Column"
+            IsReadOnly="True"
+            ItemsSource="{Binding AppTrafficItems}">
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem x:Name="menuViewAppConnections" Header="{x:Static resx:ResUI.menuAppTrafficViewConnections}" />
+                    <MenuItem x:Name="menuCloseAppConnections" Header="{x:Static resx:ResUI.menuAppTrafficCloseConnections}" />
+                    <Separator />
+                    <MenuItem x:Name="menuResetTraffic" Header="{x:Static resx:ResUI.menuAppTrafficReset}" />
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="150"
+                    Binding="{Binding ProcessName}"
+                    Header="{x:Static resx:ResUI.TbAppTrafficProcessName}"
+                    Tag="ProcessName" />
+                <DataGridTextColumn
+                    Width="75"
+                    Binding="{Binding ActiveConnections}"
+                    Header="{x:Static resx:ResUI.TbAppTrafficConnections}"
+                    Tag="ActiveConnections" />
+                <DataGridTextColumn
+                    Width="105"
+                    Binding="{Binding UploadSpeedDisplay}"
+                    Header="{x:Static resx:ResUI.TbSortingUpSpeed}"
+                    SortMemberPath="UploadSpeed"
+                    Tag="UploadSpeed" />
+                <DataGridTextColumn
+                    Width="105"
+                    Binding="{Binding DownloadSpeedDisplay}"
+                    Header="{x:Static resx:ResUI.TbSortingDownSpeed}"
+                    SortMemberPath="DownloadSpeed"
+                    Tag="DownloadSpeed" />
+                <DataGridTextColumn
+                    Width="105"
+                    Binding="{Binding UploadTrafficDisplay}"
+                    Header="{x:Static resx:ResUI.TbSortingUpTraffic}"
+                    SortMemberPath="UploadTotal"
+                    Tag="UploadTotal" />
+                <DataGridTextColumn
+                    Width="105"
+                    Binding="{Binding DownloadTrafficDisplay}"
+                    Header="{x:Static resx:ResUI.TbSortingDownTraffic}"
+                    SortMemberPath="DownloadTotal"
+                    Tag="DownloadTotal" />
+                <DataGridTextColumn
+                    Width="105"
+                    Binding="{Binding TotalTrafficDisplay}"
+                    Header="{x:Static resx:ResUI.TbAppTrafficTotalTraffic}"
+                    SortMemberPath="TotalTraffic"
+                    Tag="TotalTraffic" />
+                <DataGridTextColumn
+                    Width="90"
+                    Binding="{Binding LastActiveDisplay}"
+                    Header="{x:Static resx:ResUI.TbAppTrafficLastActive}"
+                    SortMemberPath="LastActiveTime"
+                    Tag="LastActive" />
+                <DataGridTextColumn
+                    Width="320"
+                    Binding="{Binding ProcessPath}"
+                    Header="{x:Static resx:ResUI.TbAppTrafficProcessPath}"
+                    Tag="ProcessPath" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>
