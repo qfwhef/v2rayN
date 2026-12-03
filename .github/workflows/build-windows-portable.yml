@@ -1,0 +1,176 @@
+name: build Windows Portable Zip
+
+on:
+  workflow_dispatch:
+    inputs:
+      flavor:
+        description: 'Client UI flavor'
+        required: true
+        type: choice
+        default: wpf
+        options:
+          - wpf
+          - desktop
+      arch:
+        description: 'Windows architecture'
+        required: true
+        type: choice
+        default: x64
+        options:
+          - x64
+          - arm64
+      include_core:
+        description: 'Bundle official cores (sing-box, xray, geo rules)'
+        required: false
+        type: boolean
+        default: true
+      run_tests:
+        description: 'Run ServiceLib unit tests before building'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-portable:
+    name: build portable ${{ inputs.flavor }} (${{ inputs.arch }})
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Purge preinstalled SDKs
+        shell: pwsh
+        run: |
+          dotnet --list-sdks | ForEach-Object {
+            if ($_ -match '^(\S+)\s+\[(.+)\]$') {
+              $dir = Join-Path $Matches[2] $Matches[1]
+              Write-Host "Removing $dir"
+              Remove-Item -LiteralPath $dir -Recurse -Force
+            }
+          }
+          $LASTEXITCODE = 0
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Run unit tests
+        if: ${{ inputs.run_tests }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet test --project ./v2rayN/ServiceLib.Tests -c Release
+
+      - name: Set build variables
+        id: vars
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $arch = '${{ inputs.arch }}'
+          $flavor = '${{ inputs.flavor }}'
+          $archSuffix = if ($arch -eq 'x64') { '64' } else { $arch }
+          $rid = "win-$arch"
+          $project = if ($flavor -eq 'wpf') { './v2rayN.Windows/v2rayN.Windows.csproj' } else { './v2rayN.Desktop/v2rayN.Desktop.csproj' }
+          $packageDir = "v2rayN-windows-$archSuffix"
+          $suffix = if ($flavor -eq 'desktop') { '-desktop' } else { '' }
+          $coreTag = if ('${{ inputs.include_core }}' -eq 'true') { '' } else { '-nocore' }
+          $finalZip = "${packageDir}${suffix}${coreTag}.zip"
+
+          @(
+            "rid=$rid"
+            "project=$project"
+            "arch_suffix=$archSuffix"
+            "package_dir=$packageDir"
+            "final_zip=$finalZip"
+          ) | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Publish AmazTool
+        shell: pwsh
+        working-directory: ./v2rayN
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $outDir = Join-Path $env:GITHUB_WORKSPACE '${{ steps.vars.outputs.package_dir }}'
+          dotnet publish ./AmazTool/AmazTool.csproj `
+            -c Release `
+            -r '${{ steps.vars.outputs.rid }}' `
+            -p:SelfContained=true `
+            -p:PublishTrimmed=true `
+            -p:EnableWindowsTargeting=true `
+            -o $outDir
+
+      - name: Publish v2rayN (${{ inputs.flavor }})
+        shell: pwsh
+        working-directory: ./v2rayN
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $outDir = Join-Path $env:GITHUB_WORKSPACE '${{ steps.vars.outputs.package_dir }}'
+          dotnet publish '${{ steps.vars.outputs.project }}' `
+            -c Release `
+            -r '${{ steps.vars.outputs.rid }}' `
+            -p:SelfContained=true `
+            -p:EnableWindowsTargeting=true `
+            -o $outDir
+
+      - name: Remove debug symbols
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $outDir = Join-Path $env:GITHUB_WORKSPACE '${{ steps.vars.outputs.package_dir }}'
+          Get-ChildItem -LiteralPath $outDir -Recurse -File -Include '*.pdb', '*.debug', '*.dbg', '*.sym' |
+            Remove-Item -Force
+
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $packageDir = '${{ steps.vars.outputs.package_dir }}'
+          $archSuffix = '${{ steps.vars.outputs.arch_suffix }}'
+          $finalZip = '${{ steps.vars.outputs.final_zip }}'
+          $baseZip = "$packageDir.zip"
+
+          $sevenZipCmd = Get-Command 7z -ErrorAction SilentlyContinue
+          $sevenZip = if ($sevenZipCmd) { $sevenZipCmd.Source } else { 'C:\Program Files\7-Zip\7z.exe' }
+          if (-not (Test-Path -LiteralPath $sevenZip)) {
+            throw "7-Zip executable not found: $sevenZip"
+          }
+
+          if ('${{ inputs.include_core }}' -eq 'true') {
+            $coreUrl = "https://github.com/2dust/v2rayN-core-bin/raw/refs/heads/master/v2rayN-windows-$archSuffix.zip"
+            Write-Host "Downloading core bundle: $coreUrl"
+            curl.exe -fSL -o $baseZip $coreUrl
+            if ($LASTEXITCODE -ne 0) {
+              throw "Failed to download core bundle from $coreUrl"
+            }
+
+            & $sevenZip a -tZip $baseZip $packageDir -mx1
+            if ($LASTEXITCODE -ne 0) {
+              throw "7z failed with exit code $LASTEXITCODE"
+            }
+
+            if ($finalZip -ne $baseZip) {
+              Move-Item -LiteralPath $baseZip -Destination $finalZip -Force
+            }
+          } else {
+            & $sevenZip a -tZip $finalZip $packageDir -mx1
+            if ($LASTEXITCODE -ne 0) {
+              throw "7z failed with exit code $LASTEXITCODE"
+            }
+          }
+
+          Get-FileHash -LiteralPath $finalZip -Algorithm SHA256 | Format-List
+
+      - name: Upload portable zip artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: portable-windows-${{ inputs.arch }}-${{ inputs.flavor }}
+          path: ${{ steps.vars.outputs.final_zip }}
+          if-no-files-found: error
+          compression-level: 0
