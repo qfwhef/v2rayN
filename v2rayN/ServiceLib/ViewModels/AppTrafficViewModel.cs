@@ -82,7 +82,7 @@ public partial class AppTrafficViewModel : MyReactiveObject
                 {
                     if (ShowCoreNotice && AppManager.Instance.IsRunningCore(ECoreType.sing_box))
                     {
-                        _ = UpdateCoreSupportStatusAsync();
+                        ClearCoreNotice();
                     }
                     if (AutoRefresh && AppManager.Instance.ShowInTaskbar &&
                         AppManager.Instance.IsRunningCore(ECoreType.sing_box))
@@ -172,9 +172,7 @@ public partial class AppTrafficViewModel : MyReactiveObject
     {
         if (AppManager.Instance.IsRunningCore(ECoreType.sing_box))
         {
-            ShowCoreNotice = false;
-            CanSwitchToSingbox = false;
-            CoreNoticeText = string.Empty;
+            ClearCoreNotice();
             return;
         }
 
@@ -185,6 +183,13 @@ public partial class AppTrafficViewModel : MyReactiveObject
         CoreNoticeText = canSwitch
             ? ResUI.AppTrafficRequiresSingboxHint
             : ResUI.AppTrafficRequiresTunOnlyHint;
+    }
+
+    private void ClearCoreNotice()
+    {
+        ShowCoreNotice = false;
+        CanSwitchToSingbox = false;
+        CoreNoticeText = string.Empty;
     }
 
     private async Task SwitchToSingboxAsync()

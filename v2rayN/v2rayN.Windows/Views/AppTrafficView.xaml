@@ -105,7 +105,7 @@
                     x:Name="btnSwitchToSingbox"
                     Margin="{StaticResource MarginLeftRight8}"
                     DockPanel.Dock="Right"
-                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Style="{StaticResource DefButton}"
                     Content="{x:Static resx:ResUI.AppTrafficSwitchToSingboxBtn}" />
                 <TextBlock
                     x:Name="txtCoreNotice"
