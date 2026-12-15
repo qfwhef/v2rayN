@@ -281,6 +281,11 @@ public partial class MainWindowViewModel : MyReactiveObject
                 }
             });
 
+        AppEvents.ReloadRequested
+            .AsObservable()
+            .ObserveOn(RxSchedulers.MainThreadScheduler)
+            .SubscribeAsync(async _ => await Reload());
+
         #endregion AppEvents
 
         ProfilesViewModel.RefreshServersRequested
@@ -762,10 +767,14 @@ public partial class MainWindowViewModel : MyReactiveObject
         RxSchedulers.MainThreadScheduler.Schedule(() =>
         {
             ShowClashUI = showClashUI;
-            if (!showClashUI || TabMainSelectedIndex < 0)
+            var isOnClashOnlyTab = MainGirdOrientation == EGirdOrientation.Tab
+                ? TabMainSelectedIndex is 2 or 3
+                : TabMainSelectedIndex is 1 or 2;
+            if ((!showClashUI && isOnClashOnlyTab) || TabMainSelectedIndex < 0)
             {
                 TabMainSelectedIndex = 0;
             }
+            AppEvents.ClashUIVisibilityChanged.Publish(showClashUI);
         });
     }
 

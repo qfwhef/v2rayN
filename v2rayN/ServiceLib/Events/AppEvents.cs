@@ -15,4 +15,6 @@ public static class AppEvents
 
     public static readonly EventChannel<ESysProxyType> SysProxyChangeRequested = new();
     public static readonly EventChannel<string> ViewAppConnectionsRequested = new();
+    public static readonly EventChannel<bool> ClashUIVisibilityChanged = new();
+    public static readonly EventChannel<RxVoid> ReloadRequested = new();
 }

@@ -2035,4 +2035,13 @@
   <data name="AppTrafficSummaryFormat" xml:space="preserve">
     <value>應用: {0} | 連線: {1} | ↑ {2} ({3}) | ↓ {4} ({5})</value>
   </data>
+  <data name="AppTrafficRequiresSingboxHint" xml:space="preserve">
+    <value>目前節點使用 Xray 核心執行，Xray 不支援依應用程式擷取流量。切換為 sing-box 核心或開啟 TUN 模式後即可監視各應用程式上傳/下載。</value>
+  </data>
+  <data name="AppTrafficRequiresTunOnlyHint" xml:space="preserve">
+    <value>目前節點協定或傳輸方式僅支援 Xray 核心。請開啟底部「啟用 Tun」模式，即可透過 sing-box 監視各應用程式流量。</value>
+  </data>
+  <data name="AppTrafficSwitchToSingboxBtn" xml:space="preserve">
+    <value>切換為 sing-box 核心</value>
+  </data>
 </root>

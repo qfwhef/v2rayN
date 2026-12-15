@@ -83,6 +83,27 @@
                 HorizontalAlignment="Left" />
         </WrapPanel>
 
+        <Border
+            x:Name="borderCoreNotice"
+            Margin="{StaticResource Margin4}"
+            Padding="10,6"
+            BorderThickness="1"
+            CornerRadius="4"
+            DockPanel.Dock="Top"
+            IsVisible="False">
+            <DockPanel LastChildFill="True">
+                <Button
+                    x:Name="btnSwitchToSingbox"
+                    Margin="{StaticResource MarginLr8}"
+                    DockPanel.Dock="Right"
+                    Content="{x:Static resx:ResUI.AppTrafficSwitchToSingboxBtn}" />
+                <TextBlock
+                    x:Name="txtCoreNotice"
+                    VerticalAlignment="Center"
+                    TextWrapping="Wrap" />
+            </DockPanel>
+        </Border>
+
         <TextBlock
             x:Name="txtSummary"
             Margin="{StaticResource Margin4}"

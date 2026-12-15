@@ -56,15 +56,34 @@ public partial class AppTrafficViewModel : MyReactiveObject
             await CloseSelectedAppConnectionsAsync();
         }, canCloseAppConnections);
 
+        var canSwitchToSingbox = this.WhenAnyValue(x => x.CanSwitchToSingbox);
+        SwitchToSingboxCmd = ReactiveCommand.CreateFromTask(async () =>
+        {
+            await SwitchToSingboxAsync();
+        }, canSwitchToSingbox);
+
+        _ = UpdateCoreSupportStatusAsync();
+
         this.WhenActivated(disposables =>
         {
             RefreshAppTraffic();
+            _ = UpdateCoreSupportStatusAsync();
+
+            AppEvents.ClashUIVisibilityChanged
+                .AsObservable()
+                .ObserveOn(RxSchedulers.MainThreadScheduler)
+                .SubscribeAsync(async _ => await UpdateCoreSupportStatusAsync())
+                .DisposeWith(disposables);
 
             AppTrafficManager.Instance.SnapshotUpdated
                 .AsObservable()
                 .ObserveOn(RxSchedulers.MainThreadScheduler)
                 .Subscribe(_ =>
                 {
+                    if (ShowCoreNotice && AppManager.Instance.IsRunningCore(ECoreType.sing_box))
+                    {
+                        _ = UpdateCoreSupportStatusAsync();
+                    }
                     if (AutoRefresh && AppManager.Instance.ShowInTaskbar &&
                         AppManager.Instance.IsRunningCore(ECoreType.sing_box))
                     {
@@ -89,9 +108,16 @@ public partial class AppTrafficViewModel : MyReactiveObject
 
     [Reactive] public partial string SummaryText { get; set; }
 
+    [Reactive] public partial bool ShowCoreNotice { get; set; }
+
+    [Reactive] public partial bool CanSwitchToSingbox { get; set; }
+
+    [Reactive] public partial string CoreNoticeText { get; set; }
+
     public ReactiveCommand<RxVoid, RxVoid> ResetTrafficCmd { get; }
     public ReactiveCommand<RxVoid, RxVoid> ViewAppConnectionsCmd { get; }
     public ReactiveCommand<RxVoid, RxVoid> CloseAppConnectionsCmd { get; }
+    public ReactiveCommand<RxVoid, RxVoid> SwitchToSingboxCmd { get; }
 
     public void RefreshAppTraffic()
     {
@@ -140,6 +166,75 @@ public partial class AppTrafficViewModel : MyReactiveObject
 
         await AppTrafficManager.Instance.CloseAppConnectionsAsync(selected.ProcessKey, filter);
         RxSchedulers.MainThreadScheduler.Schedule(RefreshAppTraffic);
+    }
+
+    private async Task UpdateCoreSupportStatusAsync()
+    {
+        if (AppManager.Instance.IsRunningCore(ECoreType.sing_box))
+        {
+            ShowCoreNotice = false;
+            CanSwitchToSingbox = false;
+            CoreNoticeText = string.Empty;
+            return;
+        }
+
+        var node = await ConfigTextHandler.GetDefaultServer();
+        var canSwitch = CanUseSingbox(node);
+        ShowCoreNotice = true;
+        CanSwitchToSingbox = canSwitch;
+        CoreNoticeText = canSwitch
+            ? ResUI.AppTrafficRequiresSingboxHint
+            : ResUI.AppTrafficRequiresTunOnlyHint;
+    }
+
+    private async Task SwitchToSingboxAsync()
+    {
+        var node = await ConfigTextHandler.GetDefaultServer();
+        if (!CanUseSingbox(node) || node == null)
+        {
+            NoticeManager.Instance.Enqueue(ResUI.AppTrafficRequiresTunOnlyHint);
+            return;
+        }
+
+        _config.CoreTypeItem ??= [];
+        var item = _config.CoreTypeItem.FirstOrDefault(t => t.ConfigType == node.ConfigType);
+        if (item == null)
+        {
+            _config.CoreTypeItem.Add(new CoreTypeItem
+            {
+                ConfigType = node.ConfigType,
+                CoreType = ECoreType.sing_box,
+            });
+        }
+        else
+        {
+            item.CoreType = ECoreType.sing_box;
+        }
+
+        if (node.CoreType != null && node.CoreType != ECoreType.sing_box)
+        {
+            node.CoreType = null;
+            await SQLiteHelper.Instance.UpdateAsync(node);
+        }
+
+        await ConfigTextHandler.SaveConfig();
+        AppEvents.ReloadRequested.Publish(RxVoid.Default);
+    }
+
+    private static bool CanUseSingbox(ProfileItem? node)
+    {
+        if (node == null)
+        {
+            return false;
+        }
+
+        if (node.ConfigType is not (EConfigType.VMess or EConfigType.Shadowsocks or EConfigType.SOCKS
+            or EConfigType.VLESS or EConfigType.Trojan or EConfigType.HTTP))
+        {
+            return false;
+        }
+
+        return node.GetNetwork() is not (nameof(ETransport.kcp) or nameof(ETransport.xhttp));
     }
 
     private static string FormatSummary(AppTrafficSummary summary)

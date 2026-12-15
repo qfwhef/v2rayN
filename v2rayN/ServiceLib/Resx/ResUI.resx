@@ -2034,4 +2034,13 @@ The "Get Certificate" action may fail if a self-signed certificate is used or if
   <data name="AppTrafficSummaryFormat" xml:space="preserve">
     <value>Apps: {0} | Connections: {1} | ↑ {2} ({3}) | ↓ {4} ({5})</value>
   </data>
+  <data name="AppTrafficRequiresSingboxHint" xml:space="preserve">
+    <value>Current node uses Xray core, which does not report per-app traffic. Switch this protocol to sing-box or enable TUN mode to monitor per-app upload/download.</value>
+  </data>
+  <data name="AppTrafficRequiresTunOnlyHint" xml:space="preserve">
+    <value>Current node protocol or transport only supports Xray core. Enable TUN mode at the bottom to monitor per-app traffic via sing-box.</value>
+  </data>
+  <data name="AppTrafficSwitchToSingboxBtn" xml:space="preserve">
+    <value>Switch to sing-box</value>
+  </data>
 </root>

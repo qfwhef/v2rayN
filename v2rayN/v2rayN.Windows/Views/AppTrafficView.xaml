@@ -90,6 +90,31 @@
                 HorizontalAlignment="Left" />
         </WrapPanel>
 
+        <Border
+            x:Name="borderCoreNotice"
+            Margin="{StaticResource Margin8}"
+            Padding="10,6"
+            Background="{DynamicResource MaterialDesignCardBackground}"
+            BorderBrush="{DynamicResource MaterialDesignDivider}"
+            BorderThickness="1"
+            CornerRadius="4"
+            DockPanel.Dock="Top"
+            Visibility="Collapsed">
+            <DockPanel LastChildFill="True">
+                <Button
+                    x:Name="btnSwitchToSingbox"
+                    Margin="{StaticResource MarginLeftRight8}"
+                    DockPanel.Dock="Right"
+                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Content="{x:Static resx:ResUI.AppTrafficSwitchToSingboxBtn}" />
+                <TextBlock
+                    x:Name="txtCoreNotice"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource ToolbarTextBlock}"
+                    TextWrapping="Wrap" />
+            </DockPanel>
+        </Border>
+
         <TextBlock
             x:Name="txtSummary"
             Margin="{StaticResource Margin4}"

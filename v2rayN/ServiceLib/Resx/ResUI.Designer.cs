@@ -5804,5 +5804,32 @@ namespace ServiceLib.Resx {
                 return ResourceManager.GetString("AppTrafficSummaryFormat", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   查找类似 Current node uses Xray core... 的本地化字符串。
+        /// </summary>
+        public static string AppTrafficRequiresSingboxHint {
+            get {
+                return ResourceManager.GetString("AppTrafficRequiresSingboxHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Current node protocol or transport only supports Xray core... 的本地化字符串。
+        /// </summary>
+        public static string AppTrafficRequiresTunOnlyHint {
+            get {
+                return ResourceManager.GetString("AppTrafficRequiresTunOnlyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Switch to sing-box 的本地化字符串。
+        /// </summary>
+        public static string AppTrafficSwitchToSingboxBtn {
+            get {
+                return ResourceManager.GetString("AppTrafficSwitchToSingboxBtn", resourceCulture);
+            }
+        }
     }
 }

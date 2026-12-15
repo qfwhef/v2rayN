@@ -28,11 +28,15 @@ public partial class AppTrafficView
             this.Bind(ViewModel, vm => vm.SortingSelected, v => v.cmbSorting.SelectedIndex).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.AutoRefresh, v => v.togAutoRefresh.IsChecked).DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.SummaryText, v => v.txtSummary.Text).DisposeWith(disposables);
+            this.OneWayBind(ViewModel, vm => vm.ShowCoreNotice, v => v.borderCoreNotice.Visibility).DisposeWith(disposables);
+            this.OneWayBind(ViewModel, vm => vm.CoreNoticeText, v => v.txtCoreNotice.Text).DisposeWith(disposables);
+            this.OneWayBind(ViewModel, vm => vm.CanSwitchToSingbox, v => v.btnSwitchToSingbox.Visibility).DisposeWith(disposables);
 
             this.BindCommand(ViewModel, vm => vm.ResetTrafficCmd, v => v.btnResetTraffic).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.ResetTrafficCmd, v => v.menuResetTraffic).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.ViewAppConnectionsCmd, v => v.menuViewAppConnections).DisposeWith(disposables);
             this.BindCommand(ViewModel, vm => vm.CloseAppConnectionsCmd, v => v.menuCloseAppConnections).DisposeWith(disposables);
+            this.BindCommand(ViewModel, vm => vm.SwitchToSingboxCmd, v => v.btnSwitchToSingbox).DisposeWith(disposables);
 
             AppEvents.AppExitRequested
                 .AsObservable()

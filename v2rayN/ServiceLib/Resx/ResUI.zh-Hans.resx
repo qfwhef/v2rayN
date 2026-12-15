@@ -2026,4 +2026,13 @@
   <data name="AppTrafficSummaryFormat" xml:space="preserve">
     <value>应用: {0} | 连接: {1} | ↑ {2} ({3}) | ↓ {4} ({5})</value>
   </data>
+  <data name="AppTrafficRequiresSingboxHint" xml:space="preserve">
+    <value>当前节点使用 Xray 核心运行，Xray 不支持按应用采集流量。切换为 sing-box 核心或开启 TUN 模式后即可监视各应用上传/下载。</value>
+  </data>
+  <data name="AppTrafficRequiresTunOnlyHint" xml:space="preserve">
+    <value>当前节点协议或传输方式仅支持 Xray 核心。请开启底部「启用 Tun」模式，即可通过 sing-box 监视各应用流量。</value>
+  </data>
+  <data name="AppTrafficSwitchToSingboxBtn" xml:space="preserve">
+    <value>切换为 sing-box 核心</value>
+  </data>
 </root>

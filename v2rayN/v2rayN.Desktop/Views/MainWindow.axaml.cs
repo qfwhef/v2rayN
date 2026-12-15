@@ -462,51 +462,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                 gridSplitter.HorizontalAlignment = HorizontalAlignment.Stretch;
                 tabContent.Content = null;
                 tabProfiles.Content = _profilesView;
-                this.WhenAnyValue(x => x.ViewModel!.ShowClashUI)
-                    .ObserveOn(RxSchedulers.MainThreadScheduler)
-                    .Subscribe(show =>
-                    {
-                        if (show)
-                        {
-                            tabStripH.ItemsSource = new List<string>
-                            {
-                                ResUI.MsgInformationTitle,
-                                ResUI.TbProxies,
-                                ResUI.TbConnections,
-                                ResUI.TbAppTraffic,
-                            };
-                            tabStripH.IsVisible = true;
-                        }
-                        else
-                        {
-                            tabStripH.IsVisible = false;
-                            tabStripH.ItemsSource = new List<string>();
-                        }
-                    }).DisposeWith(currentLayoutDisposables);
-                this.WhenAnyValue(x => x.ViewModel!.TabMainSelectedIndex)
-                    .ObserveOn(RxSchedulers.MainThreadScheduler)
-                    .Subscribe(index =>
-                    {
-                        if (tabStripH.IsVisible && index >= 0 && index < tabStripH.ItemCount && tabStripH.SelectedIndex != index)
-                        {
-                            tabStripH.SelectedIndex = index;
-                        }
-                    }).DisposeWith(currentLayoutDisposables);
-                tabStripH.GetObservable(SelectingItemsControl.SelectedIndexProperty)
-                    .Subscribe(index =>
-                    {
-                        if (ViewModel != null && index >= 0 && ViewModel.TabMainSelectedIndex != index)
-                        {
-                            ViewModel.TabMainSelectedIndex = index;
-                        }
-                        tabContent.Content = index switch
-                        {
-                            1 => _clashProxiesView,
-                            2 => _clashConnectionsView,
-                            3 => _appTrafficView,
-                            _ => _msgView,
-                        };
-                    }).DisposeWith(currentLayoutDisposables);
+                BindLayoutTabs(tabStripH, isTabLayout: false);
                 break;
 
             case EGirdOrientation.Vertical:
@@ -524,51 +480,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                 gridSplitter.VerticalAlignment = VerticalAlignment.Stretch;
                 tabContent.Content = null;
                 tabProfiles.Content = _profilesView;
-                this.WhenAnyValue(x => x.ViewModel!.ShowClashUI)
-                    .ObserveOn(RxSchedulers.MainThreadScheduler)
-                    .Subscribe(show =>
-                    {
-                        if (show)
-                        {
-                            tabStripV.ItemsSource = new List<string>
-                            {
-                                ResUI.MsgInformationTitle,
-                                ResUI.TbProxies,
-                                ResUI.TbConnections,
-                                ResUI.TbAppTraffic,
-                            };
-                            tabStripV.IsVisible = true;
-                        }
-                        else
-                        {
-                            tabStripV.IsVisible = false;
-                            tabStripV.ItemsSource = new List<string>();
-                        }
-                    }).DisposeWith(currentLayoutDisposables);
-                this.WhenAnyValue(x => x.ViewModel!.TabMainSelectedIndex)
-                    .ObserveOn(RxSchedulers.MainThreadScheduler)
-                    .Subscribe(index =>
-                    {
-                        if (tabStripV.IsVisible && index >= 0 && index < tabStripV.ItemCount && tabStripV.SelectedIndex != index)
-                        {
-                            tabStripV.SelectedIndex = index;
-                        }
-                    }).DisposeWith(currentLayoutDisposables);
-                tabStripV.GetObservable(SelectingItemsControl.SelectedIndexProperty)
-                    .Subscribe(index =>
-                    {
-                        if (ViewModel != null && index >= 0 && ViewModel.TabMainSelectedIndex != index)
-                        {
-                            ViewModel.TabMainSelectedIndex = index;
-                        }
-                        tabContent.Content = index switch
-                        {
-                            1 => _clashProxiesView,
-                            2 => _clashConnectionsView,
-                            3 => _appTrafficView,
-                            _ => _msgView,
-                        };
-                    }).DisposeWith(currentLayoutDisposables);
+                BindLayoutTabs(tabStripV, isTabLayout: false);
                 break;
 
             case EGirdOrientation.Tab:
@@ -585,61 +497,118 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
                 gridSplitter.IsVisible = false;
                 tabContent.Content = null;
                 tabProfiles.Content = null;
-                this.WhenAnyValue(x => x.ViewModel!.ShowClashUI)
-                    .ObserveOn(RxSchedulers.MainThreadScheduler)
-                    .Subscribe(show =>
-                    {
-                        if (show)
-                        {
-                            tabStripV.ItemsSource = new List<string>
-                            {
-                                ResUI.menuServers,
-                                ResUI.MsgInformationTitle,
-                                ResUI.TbProxies,
-                                ResUI.TbConnections,
-                                ResUI.TbAppTraffic,
-                            };
-                            tabStripV.IsVisible = true;
-                        }
-                        else
-                        {
-                            tabStripV.ItemsSource = new List<string>
-                            {
-                                ResUI.menuServers,
-                                ResUI.MsgInformationTitle,
-                            };
-                            tabStripV.IsVisible = true;
-                        }
-                    }).DisposeWith(currentLayoutDisposables);
-                this.WhenAnyValue(x => x.ViewModel!.TabMainSelectedIndex)
-                    .ObserveOn(RxSchedulers.MainThreadScheduler)
-                    .Subscribe(index =>
-                    {
-                        if (tabStripV.IsVisible && index >= 0 && index < tabStripV.ItemCount && tabStripV.SelectedIndex != index)
-                        {
-                            tabStripV.SelectedIndex = index;
-                        }
-                    }).DisposeWith(currentLayoutDisposables);
-                tabStripV.GetObservable(SelectingItemsControl.SelectedIndexProperty)
-                    .Subscribe(index =>
-                    {
-                        if (ViewModel != null && index >= 0 && ViewModel.TabMainSelectedIndex != index)
-                        {
-                            ViewModel.TabMainSelectedIndex = index;
-                        }
-                        tabContent.Content = index switch
-                        {
-                            1 => _msgView,
-                            2 => _clashProxiesView,
-                            3 => _clashConnectionsView,
-                            4 => _appTrafficView,
-                            _ => _profilesView,
-                        };
-                    }).DisposeWith(currentLayoutDisposables);
+                BindLayoutTabs(tabStripV, isTabLayout: true);
                 break;
         }
 
         RestoreUI();
+    }
+
+    private void BindLayoutTabs(TabStrip strip, bool isTabLayout)
+    {
+        this.WhenAnyValue(x => x.ViewModel!.ShowClashUI)
+            .ObserveOn(RxSchedulers.MainThreadScheduler)
+            .Subscribe(show =>
+            {
+                strip.ItemsSource = GetTabItems(show, isTabLayout);
+                strip.IsVisible = true;
+                var vmIndex = ViewModel?.TabMainSelectedIndex ?? 0;
+                var stripIndex = ToStripIndex(vmIndex, show, isTabLayout);
+                if (stripIndex >= 0 && stripIndex < strip.ItemCount)
+                {
+                    strip.SelectedIndex = stripIndex;
+                }
+                tabContent.Content = GetTabContent(vmIndex, isTabLayout);
+            }).DisposeWith(currentLayoutDisposables);
+
+        this.WhenAnyValue(x => x.ViewModel!.TabMainSelectedIndex)
+            .ObserveOn(RxSchedulers.MainThreadScheduler)
+            .Subscribe(vmIndex =>
+            {
+                var show = ViewModel?.ShowClashUI ?? false;
+                var stripIndex = ToStripIndex(vmIndex, show, isTabLayout);
+                if (strip.IsVisible && stripIndex >= 0 && stripIndex < strip.ItemCount && strip.SelectedIndex != stripIndex)
+                {
+                    strip.SelectedIndex = stripIndex;
+                }
+            }).DisposeWith(currentLayoutDisposables);
+
+        strip.GetObservable(SelectingItemsControl.SelectedIndexProperty)
+            .Subscribe(stripIndex =>
+            {
+                if (stripIndex < 0)
+                {
+                    return;
+                }
+                var show = ViewModel?.ShowClashUI ?? false;
+                var vmIndex = ToVmIndex(stripIndex, show, isTabLayout);
+                if (ViewModel != null && ViewModel.TabMainSelectedIndex != vmIndex)
+                {
+                    ViewModel.TabMainSelectedIndex = vmIndex;
+                }
+                tabContent.Content = GetTabContent(vmIndex, isTabLayout);
+            }).DisposeWith(currentLayoutDisposables);
+    }
+
+    private static List<string> GetTabItems(bool showClashUI, bool isTabLayout)
+    {
+        if (isTabLayout)
+        {
+            return showClashUI
+                ? [ResUI.menuServers, ResUI.MsgInformationTitle, ResUI.TbProxies, ResUI.TbConnections, ResUI.TbAppTraffic]
+                : [ResUI.menuServers, ResUI.MsgInformationTitle, ResUI.TbAppTraffic];
+        }
+
+        return showClashUI
+            ? [ResUI.MsgInformationTitle, ResUI.TbProxies, ResUI.TbConnections, ResUI.TbAppTraffic]
+            : [ResUI.MsgInformationTitle, ResUI.TbAppTraffic];
+    }
+
+    private static int ToStripIndex(int vmIndex, bool showClashUI, bool isTabLayout)
+    {
+        if (showClashUI)
+        {
+            return vmIndex;
+        }
+
+        return isTabLayout
+            ? vmIndex switch { 4 => 2, 1 => 1, _ => 0 }
+            : vmIndex == 3 ? 1 : 0;
+    }
+
+    private static int ToVmIndex(int stripIndex, bool showClashUI, bool isTabLayout)
+    {
+        if (showClashUI)
+        {
+            return stripIndex;
+        }
+
+        return isTabLayout
+            ? stripIndex switch { 2 => 4, 1 => 1, _ => 0 }
+            : stripIndex == 1 ? 3 : 0;
+    }
+
+    private object GetTabContent(int vmIndex, bool isTabLayout)
+    {
+        if (isTabLayout)
+        {
+            return vmIndex switch
+            {
+                1 => _msgView,
+                2 => _clashProxiesView,
+                3 => _clashConnectionsView,
+                4 => _appTrafficView,
+                _ => _profilesView,
+            };
+        }
+
+        return vmIndex switch
+        {
+            1 => _clashProxiesView,
+            2 => _clashConnectionsView,
+            3 => _appTrafficView,
+            _ => _msgView,
+        };
     }
 
     private void AddHelpMenuItem()
